@@ -1,0 +1,20 @@
+{
+  "name": "{{PLUGIN_NAME}}",
+  "display_name": "{{PLUGIN_DISPLAY_NAME}}",
+  "version": "{{PLUGIN_VERSION}}",
+  "description": "{{PLUGIN_DESCRIPTION}}",
+  "author": {
+    "name": "HaseebAhmed-official",
+    "url": "https://github.com/HaseebAhmed-official"
+  },
+  "license": "MIT",
+  "homepage": "{{PLUGIN_HOMEPAGE}}",
+  "repository": {
+    "type": "git",
+    "url": "{{PLUGIN_REPO_URL}}"
+  },
+  "skills": {{SKILLS_JSON}},
+  "keywords": ["{{PLUGIN_NAME}}"],
+  "category": "{{PLUGIN_CATEGORY}}",
+  "updated_at": "{{TODAY}}"
+}

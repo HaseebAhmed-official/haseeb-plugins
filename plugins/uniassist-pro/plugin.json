@@ -1,0 +1,65 @@
+{
+  "name": "uniassist-pro",
+  "display_name": "UniAssist Pro",
+  "version": "1.0.0",
+  "description": "AI-powered university assistant for CS/IT students. Solve assignments, distill lectures, prep for exams, and learn through Socratic tutoring.",
+  "author": {
+    "name": "HaseebAhmed-official",
+    "url": "https://github.com/HaseebAhmed-official"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/HaseebAhmed-official/haseeb-plugins/tree/main/plugins/uniassist-pro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HaseebAhmed-official/haseeb-plugins.git"
+  },
+  "skills": [
+    {
+      "name": "assignment-helper",
+      "path": "skills/assignment-helper/SKILL.md",
+      "description": "Create and validate CS/IT assignments, GDBs, and quizzes with programmatic verification and 2-color minimal design."
+    },
+    {
+      "name": "lecture-distiller",
+      "path": "skills/lecture-distiller/SKILL.md",
+      "description": "Transform lecture slides into structured notes, visual concept maps, and flashcard decks."
+    },
+    {
+      "name": "exam-prep",
+      "path": "skills/exam-prep/SKILL.md",
+      "description": "Generate adaptive practice questions using Bloom's taxonomy progression from lecture materials."
+    },
+    {
+      "name": "study-mode",
+      "path": "skills/study-mode/SKILL.md",
+      "description": "Socratic tutoring toggle — guides you to discover answers through questions and hints instead of giving direct solutions."
+    }
+  ],
+  "shared": {
+    "scripts": [
+      "shared/scripts/doc_builder.py",
+      "shared/scripts/math_verifier.py",
+      "shared/scripts/diagram_generator.py"
+    ],
+    "references": [
+      "shared/references/cs_formulas.md"
+    ]
+  },
+  "keywords": [
+    "university",
+    "student",
+    "assignment",
+    "exam",
+    "CS601",
+    "data-communication",
+    "computer-science",
+    "IT",
+    "study",
+    "homework"
+  ],
+  "category": "education",
+  "target_audience": "students",
+  "language": "en",
+  "domain": "CS/IT",
+  "updated_at": "2026-05-04"
+}

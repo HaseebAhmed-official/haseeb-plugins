@@ -1,0 +1,67 @@
+name: New Plugin Proposal
+description: Propose a new plugin for the marketplace.
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Plugin Name
+      description: Suggested name (kebab-case)
+      placeholder: my-awesome-plugin
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - education
+        - productivity
+        - dev-tools
+        - writing
+        - research
+        - other
+    validations:
+      required: true
+
+  - type: textarea
+    id: skills
+    attributes:
+      label: Skills
+      description: List the skills this plugin would include.
+      placeholder: |
+        - skill-one — does this thing
+        - skill-two — does that thing
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_cases
+    attributes:
+      label: Use Cases
+      description: Who would use this and how?
+      placeholder: |
+        - Students preparing for...
+        - Developers who need to...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Willing to Contribute?
+      description: Would you build this yourself or want someone else to?
+      options:
+        - "Yes — I'll build it and open a PR"
+        - "Maybe — I'd help but need guidance"
+        - "No — just suggesting the idea"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Any references, examples, or inspiration?

@@ -1,0 +1,74 @@
+name: Bug Report
+description: Report a bug in a plugin or skill.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      description: Which plugin is affected?
+      options:
+        - uniassist-pro
+        - Other (specify below)
+    validations:
+      required: true
+
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill is affected? (e.g., assignment-helper)
+      placeholder: assignment-helper
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Plugin version from plugin.json
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Low — cosmetic or minor inconvenience
+        - Medium — feature partially broken
+        - High — feature completely broken
+        - Critical — data loss or security issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: What did you do to trigger the bug?
+      placeholder: |
+        1. Opened Claude Desktop
+        2. Said "solve my assignment"
+        3. Attached the PDF
+        4. Got an error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened?
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Logs, screenshots, or anything else that might help.

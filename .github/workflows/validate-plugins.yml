@@ -1,0 +1,110 @@
+name: Validate Plugins
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/**'
+      - 'registry.json'
+      - 'scripts/**'
+
+jobs:
+  validate:
+    name: Structure & Schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install jsonschema pyyaml
+
+      - name: Validate all plugins
+        run: python scripts/validate_plugins.py --all
+
+      - name: Validate registry.json against schema
+        run: |
+          python -c "
+          import json, jsonschema
+          schema = json.load(open('registry.schema.json'))
+          registry = json.load(open('registry.json'))
+          jsonschema.validate(registry, schema)
+          print('registry.json is valid against schema')
+          "
+
+  lint:
+    name: Python Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Lint scripts
+        run: ruff check scripts/
+
+      - name: Lint plugin Python files
+        run: |
+          FILES=$(find plugins/ -name "*.py" 2>/dev/null)
+          if [ -n "$FILES" ]; then
+            echo "$FILES" | xargs ruff check
+          else
+            echo "No Python files in plugins/ to lint"
+          fi
+
+  skill-frontmatter:
+    name: SKILL.md Frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          python -c "
+          import yaml, sys
+          from pathlib import Path
+
+          errors = []
+          for skill_md in Path('plugins').rglob('SKILL.md'):
+              text = skill_md.read_text()
+              if not text.startswith('---'):
+                  errors.append(f'{skill_md}: missing frontmatter')
+                  continue
+              parts = text.split('---', 2)
+              if len(parts) < 3:
+                  errors.append(f'{skill_md}: malformed frontmatter')
+                  continue
+              try:
+                  fm = yaml.safe_load(parts[1])
+              except yaml.YAMLError as e:
+                  errors.append(f'{skill_md}: invalid YAML: {e}')
+                  continue
+              if not fm or not isinstance(fm, dict):
+                  errors.append(f'{skill_md}: frontmatter is empty or not a mapping')
+                  continue
+              if 'name' not in fm:
+                  errors.append(f'{skill_md}: frontmatter missing \"name\"')
+              if 'description' not in fm:
+                  errors.append(f'{skill_md}: frontmatter missing \"description\"')
+
+          if errors:
+              for e in errors:
+                  print(f'ERROR: {e}')
+              sys.exit(1)
+          else:
+              print('All SKILL.md files have valid frontmatter')
+          "

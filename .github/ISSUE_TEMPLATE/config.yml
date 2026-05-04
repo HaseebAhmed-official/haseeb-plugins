@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/HaseebAhmed-official/haseeb-plugins/discussions
+    about: Ask questions, share ideas, or chat about plugins.
+  - name: Claude Code Docs
+    url: https://docs.claude.com
+    about: Official Claude Code documentation.
